@@ -2,7 +2,7 @@
 
 A "Wrapped"-style recap site for a fantasy football league: schedule luck, lineup decisions, FAAB value, draft value, trades, injuries and more, published as a static page.
 
-Based on Anish Yakkala's [nika-muhl-wrapped](https://github.com/ayakkala1/nika-muhl-wrapped) (Sleeper), reused with permission. This repo adapts it to also support Yahoo Fantasy leagues. See `.claude/plans/` for the porting plan.
+Based on Anish Yakkala's [nika-muhl-wrapped](https://github.com/ayakkala1/nika-muhl-wrapped). This repo adapts it to also support Yahoo Fantasy leagues.
 
 ## Pipeline
 
