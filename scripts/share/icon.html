@@ -1,0 +1,91 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../docs/style.css">
+<style>html,body{margin:0;width:180px;height:180px;overflow:hidden}body::after{display:none}
+.i{width:180px;height:180px;background:var(--orange) var(--grain);display:grid;place-items:center}</style></head><body><svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- crayon: wobbly displacement + speckled grain eaten out of the stroke -->
+    <filter id="crayon" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="7" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="1" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 2.05" result="mask"/>
+      <feComposite in="wob" in2="mask" operator="in"/>
+    </filter>
+    <!-- rough: wobble only, for boxes that hold text -->
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="9" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- scrawl: jittery, chewed lettering for big headlines -->
+    <filter id="scrawl" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="turbulence" baseFrequency="0.06" numOctaves="2" seed="3" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="6" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.8 0 0 0 1.75" result="mask"/>
+      <feComposite in="wob" in2="mask" operator="in"/>
+    </filter>
+    <!-- boil-1..3: the same line redrawn three times, flipped through for a hand-animated jitter -->
+    <filter id="boil-1"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boil-2"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boil-3"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <!-- glow: magenta void splatter -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- Category doodles (original drawings): luck clover, playoffs stadium, market coin, decisions scale, matchups fist, players player, health heart -->
+<symbol id="d-luck" viewBox="0 0 120 120"><g stroke="#0b0a0c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="none" stroke-width="7" d="M60 62 C62 84 74 98 92 112"/>
+  <g fill="#a6f53b" transform="translate(60 58)"><path d="M0 0 C-6 -10 -27 -14 -27 -31 C-27 -44 -11 -48 0 -37 C11 -48 27 -44 27 -31 C27 -14 6 -10 0 0Z"/><path transform="rotate(90)" d="M0 0 C-6 -10 -27 -14 -27 -31 C-27 -44 -11 -48 0 -37 C11 -48 27 -44 27 -31 C27 -14 6 -10 0 0Z"/><path transform="rotate(180)" d="M0 0 C-6 -10 -27 -14 -27 -31 C-27 -44 -11 -48 0 -37 C11 -48 27 -44 27 -31 C27 -14 6 -10 0 0Z"/><path transform="rotate(270)" d="M0 0 C-6 -10 -27 -14 -27 -31 C-27 -44 -11 -48 0 -37 C11 -48 27 -44 27 -31 C27 -14 6 -10 0 0Z"/></g>
+  <circle cx="52" cy="54" r="6" fill="#fff"/><circle cx="68" cy="54" r="6" fill="#fff"/></g>
+  <circle cx="53" cy="55" r="2.6" fill="#0b0a0c"/><circle cx="67" cy="55" r="2.6" fill="#0b0a0c"/>
+  <path d="M54 64 Q60 69 66 64" fill="none" stroke="#0b0a0c" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="d-playoffs" viewBox="0 0 120 120"><g stroke="#0b0a0c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="none" d="M22 50 L22 18 M98 50 L98 18"/>
+  <rect x="12" y="8" width="20" height="13" rx="3" fill="#ffe34a"/><rect x="88" y="8" width="20" height="13" rx="3" fill="#ffe34a"/>
+  <path fill="none" stroke-width="3" d="M17 4 L14 -2 M27 4 L30 -2 M93 4 L90 -2 M103 4 L106 -2"/>
+  <path fill="#1f3ff2" d="M8 58 C10 50 110 50 112 58 L104 104 C80 114 40 114 16 104Z"/>
+  <ellipse cx="60" cy="58" rx="52" ry="11" fill="#a6f53b"/>
+  <path fill="none" stroke="#fff" stroke-width="3" d="M30 58 L90 58 M60 49 L60 67"/>
+  <path fill="none" stroke="#f9f1e0" stroke-width="4" d="M20 78 C45 86 75 86 100 78 M24 94 C48 101 72 101 96 94"/>
+  <path fill="none" d="M60 47 L60 24"/><path fill="#ff4fb3" d="M60 24 L82 30 L60 37Z"/></g></symbol>
+<symbol id="d-market" viewBox="0 0 120 120"><g stroke="#0b0a0c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="62" cy="66" rx="42" ry="44" fill="#c98a12"/>
+  <ellipse cx="56" cy="62" rx="42" ry="44" fill="#ffe34a"/>
+  <ellipse cx="56" cy="62" rx="31" ry="33" fill="none" stroke-width="3" stroke-dasharray="6 5"/>
+  <path fill="none" stroke-width="7" d="M68 44 C62 36 42 36 42 48 C42 62 72 58 72 74 C72 88 48 88 42 79 M57 30 L57 94"/>
+  <path fill="#fff" stroke-width="3" d="M100 14 L103 24 L113 27 L103 30 L100 40 L97 30 L87 27 L97 24Z"/>
+  <path fill="#ff4fb3" stroke-width="3" d="M16 86 L18 93 L25 95 L18 97 L16 104 L14 97 L7 95 L14 93Z"/></g></symbol>
+<symbol id="d-decisions" viewBox="0 0 120 120"><g stroke="#0b0a0c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#ff5a2b" d="M36 110 L84 110 L76 98 L44 98Z"/>
+  <path fill="none" stroke-width="7" d="M60 98 L60 22"/>
+  <circle cx="60" cy="18" r="7" fill="#ffe34a"/>
+  <path fill="none" stroke-width="6" d="M16 40 L104 26"/>
+  <path fill="none" stroke-width="3" d="M16 40 L6 70 M16 40 L28 70 M104 26 L92 52 M104 26 L114 52"/>
+  <path fill="#a99cf0" d="M0 70 L34 70 C32 84 2 84 0 70Z"/>
+  <path fill="#a6f53b" d="M86 52 L120 52 C118 66 88 66 86 52Z"/>
+  <path fill="none" stroke-width="3" d="M12 64 L22 64 M98 46 L108 46"/></g></symbol>
+<symbol id="d-matchups" viewBox="0 0 120 120"><g stroke="#0b0a0c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#1f3ff2" d="M34 84 L76 84 L80 116 L30 116Z"/>
+  <path fill="#ff8f6b" d="M24 40 C24 30 34 28 40 32 C42 22 54 20 60 28 C64 20 76 20 80 30 C86 24 98 28 98 40 L98 66 C98 82 86 90 72 90 L44 90 C30 90 22 80 24 66Z"/>
+  <path fill="none" stroke-width="3.5" d="M40 32 L40 50 M60 28 L60 50 M80 30 L80 50"/>
+  <path fill="#ff8f6b" d="M24 56 C36 52 56 54 62 62 C64 70 54 72 44 68 L26 70Z"/>
+  <path fill="none" stroke-width="4" d="M104 22 L114 12 M108 40 L119 38 M98 8 L100 -2"/></g></symbol>
+<symbol id="d-players" viewBox="0 0 120 120"><g stroke="#0b0a0c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#a6f53b" d="M18 118 L24 76 C30 66 42 62 50 62 L70 62 C78 62 90 66 96 76 L102 118Z"/>
+  <path fill="#f9f1e0" d="M8 74 C14 64 30 60 40 64 L36 84 C26 86 14 84 8 74Z M112 74 C106 64 90 60 80 64 L84 84 C94 86 106 84 112 74Z"/>
+  <text x="60" y="108" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="34" fill="#f9f1e0" stroke-width="3">1</text>
+  <path fill="#ff4fb3" d="M30 36 C30 14 50 6 64 8 C84 10 94 24 92 42 L90 52 L66 54 L60 62 L40 60 C32 56 30 46 30 36Z"/>
+  <path fill="none" stroke-width="4" d="M62 8 C60 24 60 34 64 52"/>
+  <path fill="none" stroke-width="4" d="M74 38 L100 38 L100 54 L78 56 M88 38 L88 55"/>
+  <circle cx="46" cy="38" r="5" fill="#fff" stroke-width="3"/></g>
+  <circle cx="47" cy="39" r="2" fill="#0b0a0c"/></symbol>
+<symbol id="d-health" viewBox="0 0 120 120"><g stroke="#0b0a0c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#ff3b30" d="M60 110 C46 96 8 74 8 42 C8 22 24 10 40 12 C50 13 56 20 60 28 C64 20 70 13 80 12 C96 10 112 22 112 42 C112 74 74 96 60 110Z"/>
+  <path fill="none" stroke="#fff" stroke-width="4" d="M24 32 C26 24 32 20 38 20"/>
+  <g transform="rotate(-28 64 58)"><rect x="30" y="47" width="68" height="22" rx="10" fill="#f9f1e0"/><rect x="52" y="47" width="24" height="22" fill="#e8c9a0"/>
+  <path fill="none" stroke-width="2.5" d="M58 53 L58 53 M64 58 L64 58 M70 53 L70 53 M58 63 L58 63 M70 63 L70 63"/></g></g></symbol>
+<symbol id="star" viewBox="0 -8 100 116"><path d="M49,10 L57,31 L79,16 L72,35 L95,39 L71,52 L99,77 L65,66 L69,106 L50,75 L35,84 L34,67 L18,71 L21,56 L0,44 L29,37 L26,21 L41,30Z"/></symbol>
+    <symbol id="splat" viewBox="55 50 195 180"><path d="M178 150 Q176 157 233 184 Q174 163 171 179 Q170 186 182 225 Q161 189 150 182 Q140 185 120 213 Q132 181 129 168 Q111 172 61 183 Q107 162 125 150 Q117 141 92 127 Q120 133 130 121 Q137 127 110 56 Q143 125 150 115 Q157 124 181 89 Q163 126 179 130 Q189 128 244 119 Q193 138 187 150Z"/><circle cx="240" cy="210" r="7"/><circle cx="75" cy="105" r="5"/><circle cx="200" cy="65" r="4"/></symbol>
+  </defs>
+</svg>
+<div class="i"><svg viewBox="0 0 120 120" width="150" height="150" style="overflow:visible"><use filter="url(#crayon)" href="#d-playoffs"/></svg></div></body></html>
