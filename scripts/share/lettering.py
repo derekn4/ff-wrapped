@@ -137,7 +137,7 @@ def make(name, lines, title, ink='#0a0807'):
 
 
 def build():
-    make('headline', [('NIKA MÜHL', None), ('PRE-PLAYOFF', '#e8231a'), ('WRAPPED.', None)], 'Nika Mühl Pre-Playoff Wrapped')
+    make('headline', [('FANTASY FOOTBALL', None), ('WRAPPED', '#e8231a'), ('2026.', None)], 'Fantasy Football Wrapped 2026')
     make('h-receipts', [('THE REGULAR SEASON', None), ('RECEIPTS.', None)], 'The Regular Season Receipts')
     make('h-game', [('SMACK THE', None), ('GROUP CHAT.', None)], 'Smack the group chat')
     make('h-damage', [('CHECK YOUR', None, '#fbf3dc'), ('OWN DAMAGE.', None, '#e8231a')], 'Check your own damage.')

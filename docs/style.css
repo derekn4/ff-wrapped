@@ -397,8 +397,8 @@ dialog::backdrop{background:radial-gradient(circle at 30% 20%,rgba(255,47,176,.4
 .void td:first-child{font-family:var(--street)}
 .void tbody tr:hover{background:rgba(232,35,26,.14)}
 .void .table-note{color:var(--paper)}
-.nika{width:170px;height:180px;transform:rotate(-6deg)}
-@media(max-width:560px){.nika{width:100px;height:106px}}
+.mascot{width:170px;height:180px;transform:rotate(-6deg)}
+@media(max-width:560px){.mascot{width:100px;height:106px}}
 
 /* Hand-drawn lettering images (scripts/share/lettering.py), in the style of the owner's "Chicken" art */
 .lettered{margin:0;line-height:0}
@@ -417,3 +417,5 @@ dialog::backdrop{background:radial-gradient(circle at 30% 20%,rgba(255,47,176,.4
 }
 .story-card{cursor:pointer}
 .story-card:hover .card-button{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.hero-title{font-family:var(--street);font-weight:400;font-size:clamp(2.6rem,7vw,6.4rem);line-height:.92;letter-spacing:-.02em;text-transform:uppercase;color:#0b0a0c;margin:10px 0 18px 0;max-width:min(46vw,860px)}
+@media(max-width:900px){.hero-title{max-width:100%}}

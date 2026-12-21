@@ -97,6 +97,6 @@ for av in AVATARS: assert (ROOT/'docs'/'img'/'avatars'/f'{av}.png').is_file(),('
 assert all(f"'{av}'" in (ROOT/'docs'/'app.js').read_text() for av in AVATARS),'game roster out of sync with avatars'
 for name in ['index.html','style.css','app.js','data/stories.json']:
     for ref in re.findall(r'[\w./-]+\.(?:png|jpe?g)\b',(ROOT/'docs'/name).read_text(),re.I):
-        ref=ref.replace('//ayakkala1.github.io/nika-muhl-wrapped/','')  # absolute Open Graph URLs point at this site
+        ref=ref.replace('//derekn4.github.io/ff-wrapped/','')  # absolute Open Graph URLs point at this site
         assert ref.lstrip('./') in ALLOWED_IMAGES,(name,'references an unexpected raster image',ref)
 print(f'Passed: {len(s)} stories, {checked} receipts (values and rankings) recomputed from results.json, 12 research-linked teams, headline values, source queries and site files.')

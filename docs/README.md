@@ -108,7 +108,7 @@ The season and week labels in HTML are specific to the current 2026 edition; rev
 
 ## Link previews
 
-`index.html` has Open Graph and Twitter tags, so shared links (iMessage, Slack, Discord) show a title, description and the 1200×630 card in `og-image.jpg`. `apple-touch-icon.png` is the icon and home-screen icon. Both are rendered from `scripts/share/og-card.html` and `scripts/share/icon.html` with headless Chrome (see the commands in those files' history). Open Graph needs absolute URLs, so the tags point at `https://ayakkala1.github.io/nika-muhl-wrapped/`; update them if the site moves. iMessage caches previews, so a link already sent won't update.
+`index.html` has Open Graph and Twitter tags, so shared links (iMessage, Slack, Discord) show a title, description and the 1200×630 card in `og-image.jpg`. `apple-touch-icon.png` is the icon and home-screen icon. Both are rendered from `scripts/share/og-card.html` and `scripts/share/icon.html` with headless Chrome (see the commands in those files' history). Open Graph needs absolute URLs, so the tags point at `https://derekn4.github.io/ff-wrapped/`; update them if the site moves. iMessage caches previews, so a link already sent won't update.
 
 ## Updates and caching
 
